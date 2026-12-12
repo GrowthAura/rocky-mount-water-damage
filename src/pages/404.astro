@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+const PHONE = '(252) 358-2834';
+const TEL = 'tel:+12523582834';
+---
+<Base
+  title="Page Not Found | Water Damage Rocky Mount, NC"
+  description="That page could not be found. Call (252) 358-2834 for 24/7 water damage help in Rocky Mount and the Twin Counties."
+  noindex={true}
+  currentSlug="404"
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid" style="grid-template-columns:1fr;max-width:860px">
+        <div>
+          <p class="eyebrow eyebrow--light">Page not found</p>
+          <h1>That Page Is <span class="accent">Not Here</span></h1>
+          <p class="lede">The page you are looking for may have moved. If water is in your home right now, call us and a live person will answer, any hour.</p>
+          <p class="hero-cta-row">
+            <span class="call-word">Call</span>
+            <a class="btn-call" href={TEL}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+              {PHONE}
+            </a>
+          </p>
+          <p class="lede" style="margin-top:26px">
+            Start again from our <a href="/">water damage restoration in Rocky Mount</a> page,
+            or read <a href="/what-to-do-after-water-damage-rocky-mount-nc">what to do after water damage</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

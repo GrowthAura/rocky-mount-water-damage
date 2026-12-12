@@ -1,0 +1,194 @@
+---
+import '../styles/global.css';
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = 'https://rockymountwaterdamage.site/images/hero-home.jpg',
+  ogAlt = 'Water damage restoration work inside a home',
+  schema = [],
+  currentSlug = '',
+  noindex = false,
+} = Astro.props;
+
+const PHONE = '(252) 358-2834';
+const TEL = 'tel:+12523582834';
+
+const headerServices = [
+  ['Emergency Water Removal', '/emergency-water-removal-rocky-mount-nc'],
+  ['Crawl Space Water Damage', '/crawl-space-water-damage-rocky-mount-nc'],
+  ['Flood Damage Restoration', '/flood-damage-restoration-rocky-mount-nc'],
+  ['Burst Pipe & Water Heater Leaks', '/burst-pipe-water-damage-rocky-mount-nc'],
+  ['Mold Remediation', '/mold-remediation-rocky-mount-nc'],
+  ['Sewage & Septic Backup', '/sewage-backup-cleanup-rocky-mount-nc'],
+];
+const footerServices = [
+  ...headerServices,
+  ['Ceiling, Roof, Storm & AC Leaks', '/ceiling-roof-leak-water-damage-rocky-mount-nc'],
+  ['Structural Drying', '/structural-drying-rocky-mount-nc'],
+];
+const areas = ['Rocky Mount', 'Tarboro', 'Nashville', 'Sharpsburg', 'Pinetops', 'Princeville',
+  'Battleboro', 'Spring Hope', 'Red Oak', 'Dortches', 'Whitakers', 'Elm City', 'Wilson'];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content={ogAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="theme-color" content="#0B1A13" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="Water Damage Rocky Mount, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z" fill="#7EE2A8"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" stroke="#0B1A13" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Water Damage Rocky Mount</span><br />
+          <span class="brand-sub">Nash &amp; Edgecombe Counties</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <div class="nav-drop" id="services-drop">
+          <button type="button" aria-haspopup="true" aria-expanded="false" id="services-btn">
+            Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="drop-menu">
+            {headerServices.map(([label, href]) => <a href={href}>{label}</a>)}
+          </div>
+        </div>
+        <a href="/what-to-do-after-water-damage-rocky-mount-nc" aria-current={currentSlug === 'what-to-do-after-water-damage-rocky-mount-nc' ? 'page' : undefined}>What To Do</a>
+        <a href="/about" aria-current={currentSlug === 'about' ? 'page' : undefined}>About</a>
+        <a href="/contact" aria-current={currentSlug === 'contact' ? 'page' : undefined}>Contact</a>
+        <a class="phone-pill" href={TEL}>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+          {PHONE}
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z" fill="#7EE2A8"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" stroke="#0B1A13" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span>
+              <span class="brand-name">Water Damage Rocky Mount</span><br />
+              <span class="brand-sub">Nash &amp; Edgecombe Counties</span>
+            </span>
+          </div>
+          <p>120 S Business Ct<br />Rocky Mount, NC 27804</p>
+          <p><a class="phone-pill" href={TEL} style="margin-left:0">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+            {PHONE}
+          </a></p>
+          <p>Open 24 hours a day, 7 days a week, including holidays and storm events.</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            {footerServices.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/what-to-do-after-water-damage-rocky-mount-nc">What To Do After Water Damage</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Areas We Serve</h3>
+          <ul class="footer-areas">
+            {areas.map((a) => <li>{a}</li>)}
+          </ul>
+          <p>ZIPs 27801, 27803, 27804<br />Tar River &amp; Stoney Creek</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; {year} Water Damage Rocky Mount &middot; 120 S Business Ct, Rocky Mount, NC 27804 &middot; <a href={TEL}>{PHONE}</a>
+      </div>
+    </div>
+  </footer>
+
+  <span class="callpill-wrap"><span class="call-word">Call</span> <a class="callpill" href={TEL}>{PHONE}</a></span>
+
+  <script>
+    document.documentElement.classList.add('js');
+    // Header shadow on scroll
+    const header = document.getElementById('site-header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+    // Mobile menu
+    const toggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    // Services dropdown: tap-to-expand inside the mobile menu
+    const drop = document.getElementById('services-drop');
+    const dropBtn = document.getElementById('services-btn');
+    dropBtn.addEventListener('click', () => {
+      if (innerWidth <= 1100) {
+        const ex = drop.classList.toggle('expanded');
+        dropBtn.setAttribute('aria-expanded', String(ex));
+      }
+    });
+    // Scroll reveal: small blocks only, threshold 0, safety timer so
+    // content can never stay hidden.
+    const revealEls = document.querySelectorAll('.reveal');
+    const showAll = () => revealEls.forEach((el) => el.classList.add('in'));
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach((el) => io.observe(el));
+      setTimeout(showAll, 2500);
+    } else {
+      showAll();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+---
+import Page from '../components/Page.astro';
+import data from '../data/pages.json';
+const page = data.pages.find((p) => p.slug === '');
+---
+<Page page={page} />

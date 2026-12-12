@@ -1,0 +1,12 @@
+---
+import Page from '../components/Page.astro';
+import data from '../data/pages.json';
+
+export function getStaticPaths() {
+  return data.pages
+    .filter((p) => p.slug !== '')
+    .map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+}
+const { page } = Astro.props;
+---
+<Page page={page} />

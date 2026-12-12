@@ -1,0 +1,422 @@
+---
+import Base from '../layouts/Base.astro';
+import Segs from './Segs.astro';
+import images from '../data/images.json';
+
+const { page } = Astro.props;
+const PHONE = '(252) 358-2834';
+const TEL = 'tel:+12523582834';
+const SITE = 'https://rockymountwaterdamage.site';
+const canonical = page.slug === '' ? SITE + '/' : `${SITE}/${page.slug}`;
+
+const shortNames = {
+  '': 'Home',
+  'emergency-water-removal-rocky-mount-nc': 'Emergency Water Removal',
+  'crawl-space-water-damage-rocky-mount-nc': 'Crawl Space Water Damage',
+  'flood-damage-restoration-rocky-mount-nc': 'Flood Damage Restoration',
+  'sewage-backup-cleanup-rocky-mount-nc': 'Sewage & Septic Backup',
+  'burst-pipe-water-damage-rocky-mount-nc': 'Burst Pipe & Water Heater Leaks',
+  'ceiling-roof-leak-water-damage-rocky-mount-nc': 'Ceiling, Roof, Storm & AC Leaks',
+  'mold-remediation-rocky-mount-nc': 'Mold Remediation',
+  'mobile-home-water-damage-rocky-mount-nc': 'Mobile & Manufactured Home',
+  'structural-drying-rocky-mount-nc': 'Structural Drying',
+  'water-damage-repair-rocky-mount-nc': 'Water Damage Repair',
+  'commercial-water-damage-rocky-mount-nc': 'Commercial & Rental Property',
+  'what-to-do-after-water-damage-rocky-mount-nc': 'What To Do After Water Damage',
+  'about': 'About',
+  'contact': 'Contact',
+};
+const shortName = shortNames[page.slug];
+const isHome = page.slug === '';
+const serviceSlugs = [
+  'emergency-water-removal-rocky-mount-nc', 'crawl-space-water-damage-rocky-mount-nc',
+  'flood-damage-restoration-rocky-mount-nc', 'sewage-backup-cleanup-rocky-mount-nc',
+  'burst-pipe-water-damage-rocky-mount-nc', 'ceiling-roof-leak-water-damage-rocky-mount-nc',
+  'mold-remediation-rocky-mount-nc', 'mobile-home-water-damage-rocky-mount-nc',
+  'structural-drying-rocky-mount-nc', 'water-damage-repair-rocky-mount-nc',
+  'commercial-water-damage-rocky-mount-nc',
+];
+const svcCardImages = ['card-emergency', 'card-burst-pipe', 'card-sewage', 'card-ceiling-roof',
+  'card-mold', 'card-mobile-home', 'card-drying-repair', 'card-commercial'];
+
+const plain = (segs) => segs.map((s) => s.t ?? s.a ?? s.b ?? '').join('').replace(/\s+/g, ' ').trim();
+const faqItems = page.sections.flatMap((s) =>
+  s.blocks.filter((b) => b.type === 'faq').flatMap((b) => b.items));
+
+const business = {
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': SITE + '/#business',
+  name: 'Water Damage Rocky Mount',
+  url: SITE + '/',
+  telephone: '+1-252-358-2834',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '120 S Business Ct',
+    addressLocality: 'Rocky Mount',
+    addressRegion: 'NC',
+    postalCode: '27804',
+    addressCountry: 'US',
+  },
+  areaServed: ['Rocky Mount', 'Tarboro', 'Nashville', 'Sharpsburg', 'Pinetops', 'Princeville',
+    'Battleboro', 'Spring Hope', 'Red Oak', 'Dortches', 'Whitakers', 'Elm City', 'Wilson']
+    .map((name) => ({ '@type': 'City', name })),
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+};
+const schema = [{ '@context': 'https://schema.org', ...business }];
+if (!isHome) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.title,
+    description: page.meta,
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: 'Water Damage Rocky Mount', url: SITE + '/' },
+    about: { '@id': SITE + '/#business' },
+  });
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: shortName, item: canonical },
+    ],
+  });
+  if (serviceSlugs.includes(page.slug)) {
+    schema.push({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: shortName,
+      serviceType: shortName,
+      url: canonical,
+      provider: { '@id': SITE + '/#business' },
+      areaServed: business.areaServed,
+    });
+  }
+}
+if (faqItems.length) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((f) => ({
+      '@type': 'Question',
+      name: plain(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+    })),
+  });
+}
+
+// H1 accent split (words unchanged)
+const accentIdx = page.h1.indexOf(page.accent);
+const h1Before = accentIdx > 0 ? page.h1.slice(0, accentIdx) : page.h1;
+const h1Accent = accentIdx > 0 ? page.accent : '';
+const h1After = accentIdx > 0 ? page.h1.slice(accentIdx + page.accent.length) : '';
+
+const heroAlt = images[page.hero]?.alt ?? '';
+const hasHero = Boolean(images[page.hero]);
+const isLeadIn = (b) => b.type === 'p' && plain(b.segs).endsWith(':') && plain(b.segs).length < 90;
+---
+<Base
+  title={page.title}
+  description={page.meta}
+  canonical={canonical}
+  ogImage={`${SITE}/images/${images[page.hero] ? page.hero : 'hero-home'}.jpg`}
+  ogAlt={heroAlt}
+  schema={schema}
+  currentSlug={page.slug}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid" style={hasHero ? undefined : "grid-template-columns:1fr;max-width:900px"}>
+        <div>
+          {!isHome && (
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a><span class="sep">/</span><span class="current">{shortName}</span>
+            </nav>
+          )}
+          <p class="eyebrow eyebrow--light">{page.eyebrow}</p>
+          <h1>{h1Before}{h1Accent && <span class="accent">{h1Accent}</span>}{h1After.startsWith(' ') ? ' ' + h1After.trimStart() : h1After}</h1>
+          {page.intro.map((b) => <p class="lede"><Segs segs={b.segs} /></p>)}
+          <p class="hero-cta-row">
+            <span class="call-word">Call</span>
+            <a class="btn-call" href={TEL}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+              {PHONE}
+            </a>
+          </p>
+        </div>
+        {hasHero && (
+        <div class="hero-photo">
+          <img
+            src={`/images/${page.hero}.webp`}
+            srcset={`/images/${page.hero}-768.webp 768w, /images/${page.hero}.webp 1200w`}
+            sizes="(max-width: 1020px) 100vw, 520px"
+            alt={heroAlt}
+            width="1200" height="900"
+            fetchpriority="high" loading="eager"
+          />
+          <div class="hero-badge"><b>{page.badge[0]}</b><span>{page.badge[1]}</span></div>
+        </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {page.trust.length > 0 && (
+    <div class="trust">
+      <div class="container">
+        <div class="trust-grid">
+          {page.trust.map((t) => (
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.14)"/><polyline points="8 12.5 11 15.5 16 9" stroke="#7EE2A8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{t}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )}
+
+  {page.sections.map((section, si) => {
+    const o = section.opts ?? {};
+    const bg = section.treatment === 'final' ? '' : o.dark ? 'section--dark' : si % 2 === 1 ? 'section--sand' : '';
+    const paras = section.blocks.filter((b) => b.type === 'p');
+    const splitIntro = o.split && section.blocks[0]?.type === 'p' ? section.blocks[0] : null;
+    const bodyBlocks = splitIntro ? section.blocks.slice(1) : section.blocks;
+    const cardParas = section.treatment === 'cards' ? paras.slice(0, o.cards ?? paras.length) : [];
+    const afterCardBlocks = section.treatment === 'cards'
+      ? section.blocks.filter((b) => !cardParas.includes(b)) : [];
+
+    if (section.treatment === 'final') {
+      return (
+        <section class="final-cta">
+          <svg class="droplet-mark" viewBox="0 0 24 24" fill="#7EE2A8" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/></svg>
+          <div class="container">
+            <h2 class="reveal">{section.heading}</h2>
+            {section.blocks.filter((b) => b.type === 'p').map((b) => <p><Segs segs={b.segs} /></p>)}
+            <p class="hero-cta-row">
+              <span class="call-word">Call</span>
+              <a class="btn-call" href={TEL}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+                {PHONE}
+              </a>
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    const header = splitIntro ? (
+      <div class="section-head--split reveal">
+        <div>
+          {o.eyebrow && <p class={`eyebrow${o.dark ? ' eyebrow--light' : ''}`}>{o.eyebrow}</p>}
+          <h2>{section.heading}</h2>
+        </div>
+        <div class="head-intro"><p><Segs segs={splitIntro.segs} /></p></div>
+      </div>
+    ) : (
+      <div class="section-head reveal">
+        {o.eyebrow && <p class={`eyebrow${o.dark ? ' eyebrow--light' : ''}`}>{o.eyebrow}</p>}
+        <h2>{section.heading}</h2>
+      </div>
+    );
+
+    const renderBlock = (b) => {
+      if (b.type === 'p') {
+        return isLeadIn(b)
+          ? <p class="lead-in"><Segs segs={b.segs} /></p>
+          : <div class="prose before-list"><p><Segs segs={b.segs} /></p></div>;
+      }
+      if (b.type === 'list') {
+        if (section.treatment === 'steps') {
+          return (
+            <div class={`steps steps--${o.cols ?? 4}${o.dark ? ' steps--dark' : ''}`}>
+              {b.items.map((it, i) => (
+                <div class="step reveal">
+                  <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                  <p><Segs segs={it} /></p>
+                </div>
+              ))}
+            </div>
+          );
+        }
+        if (section.treatment === 'details') {
+          return (
+            <div class="details-grid">
+              {b.items.map((it, i) => (
+                <div class="detail-card reveal" style={i === b.items.length - 1 && b.items.length % 2 === 0 ? 'grid-column:1/-1' : undefined}>
+                  <p><Segs segs={it} /></p>
+                </div>
+              ))}
+            </div>
+          );
+        }
+        return (
+          <ul class={`check-list${(o.cols ?? 2) === 2 ? ' check-list--2col' : ''}`}>
+            {b.items.map((it) => <li><Segs segs={it} /></li>)}
+          </ul>
+        );
+      }
+      if (b.type === 'faq') {
+        return (
+          <div class="faq-list">
+            {b.items.map((f) => (
+              <div class="faq-item reveal">
+                <h3><Segs segs={f.q} /></h3>
+                <p><Segs segs={f.a} /></p>
+              </div>
+            ))}
+          </div>
+        );
+      }
+      return null;
+    };
+
+    if (section.treatment === 'faq') {
+      return (
+        <section class={`section ${bg}`}>
+          <div class="container">
+            <div class="faq-split">
+              <div class="faq-intro reveal">
+                {o.eyebrow && <p class="eyebrow">{o.eyebrow}</p>}
+                <h2>{section.heading}</h2>
+              </div>
+              <div>{section.blocks.map(renderBlock)}</div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (section.treatment === 'form-section') {
+      const introPara = section.blocks.find((b) => b.type === 'p');
+      return (
+        <section class={`section ${bg}`}>
+          <div class="container">
+            <div class="form-split">
+              <div class="reveal">
+                {o.eyebrow && <p class="eyebrow">{o.eyebrow}</p>}
+                <h2>{section.heading}</h2>
+                {introPara && <p><Segs segs={introPara.segs} /></p>}
+                <p class="hero-cta-row" style="margin-top:26px">
+                  <span class="call-word" style="color:var(--ink)">Call</span>
+                  <a class="btn-call" href={TEL}>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+                    {PHONE}
+                  </a>
+                </p>
+              </div>
+              <form class="form-card reveal" action="https://formsubmit.co/noorullahchhachher3@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Rocky Mount Water Damage - Callback Request" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <div class="form-field">
+                  <label for="cb-name">Your name</label>
+                  <input id="cb-name" name="name" type="text" autocomplete="name" required />
+                </div>
+                <div class="form-field">
+                  <label for="cb-phone">Phone number</label>
+                  <input id="cb-phone" name="phone" type="tel" autocomplete="tel" required />
+                </div>
+                <div class="form-field">
+                  <label for="cb-email">Email</label>
+                  <input id="cb-email" name="email" type="email" autocomplete="email" />
+                </div>
+                <div class="form-field">
+                  <label for="cb-message">What is going on?</label>
+                  <textarea id="cb-message" name="message" required></textarea>
+                </div>
+                <button class="btn-call" type="submit">Request a Callback</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if ((section.treatment === 'split-image' || (section.treatment === 'checklist' && o.image)) && images[o.image]) {
+      return (
+        <section class={`section ${bg}`}>
+          <div class="container">
+            <div class={`split${o.flip ? ' split--flip' : ''}`}>
+              <div class="reveal">
+                {o.eyebrow && <p class="eyebrow">{o.eyebrow}</p>}
+                <h2>{section.heading}</h2>
+                {section.blocks.map(renderBlock)}
+              </div>
+              <div class="split-media reveal">
+                <img
+                  src={`/images/${o.image}.webp`}
+                  srcset={`/images/${o.image}-640.webp 640w, /images/${o.image}.webp 1080w`}
+                  sizes="(max-width: 1020px) 100vw, 560px"
+                  alt={images[o.image]?.alt ?? ''}
+                  width="1080" height="810" loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (section.treatment === 'services') {
+      return (
+        <section class={`section ${bg}`} id="services">
+          <div class="container">
+            {header}
+            <div class="cards-4">
+              {paras.map((b, i) => (
+                <article class="svc-card reveal">
+                  {images[svcCardImages[i]] && (
+                    <div class="svc-media">
+                      <img
+                        src={`/images/${svcCardImages[i]}.webp`}
+                        srcset={`/images/${svcCardImages[i]}-480.webp 480w, /images/${svcCardImages[i]}.webp 800w`}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 280px"
+                        alt={images[svcCardImages[i]]?.alt ?? ''}
+                        width="800" height="533" loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <div class="svc-body"><p><Segs segs={b.segs} /></p></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (section.treatment === 'cards') {
+      return (
+        <section class={`section ${bg}`}>
+          <div class="container">
+            {header}
+            <div class={`cards-${o.cols ?? 3}`}>
+              {cardParas.map((b) => (
+                <article class="card reveal"><p><Segs segs={b.segs} /></p></article>
+              ))}
+            </div>
+            {afterCardBlocks.length > 0 && (
+              <div style="margin-top:36px">{afterCardBlocks.map(renderBlock)}</div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    return (
+      <section class={`section ${bg}`}>
+        <div class="container">
+          {header}
+          {bodyBlocks.map(renderBlock)}
+        </div>
+      </section>
+    );
+  })}
+</Base>

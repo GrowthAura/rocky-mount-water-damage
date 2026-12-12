@@ -1,0 +1,5 @@
+---
+// Render verbatim text segments: {t} plain, {b} bold lead, {a,href} link.
+const { segs } = Astro.props;
+---
+{segs.map((s) => s.a ? <a href={s.href}>{s.a}</a> : s.b ? <b>{s.b}</b> : s.t)}

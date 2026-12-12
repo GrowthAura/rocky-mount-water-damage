@@ -1,0 +1,44 @@
+{
+  "card-burst-pipe": {
+    "alt": "Opened wall corner showing corroded pipes and water staining"
+  },
+  "card-ceiling-roof": {
+    "alt": "Damaged and displaced asphalt roof shingles exposing the roof deck"
+  },
+  "card-drying-repair": {
+    "alt": "Blue air mover drying fan on a wood floor in the corner of a room"
+  },
+  "card-mold": {
+    "alt": "Dark mold speckling across a peeling painted wall"
+  },
+  "hero-burst-pipe": {
+    "alt": "Bathroom wall opened beside a sink after a pipe burst, exposed damaged pipework"
+  },
+  "hero-emergency": {
+    "alt": "Masked worker carrying flood-damaged wall panel out of a home"
+  },
+  "hero-flood": {
+    "alt": "Houses standing in brown flood water under a blue sky"
+  },
+  "hero-home": {
+    "alt": "Masked restoration worker pulling down damaged ceiling inside a gutted home"
+  },
+  "hero-mobile-home": {
+    "alt": "Single-wide manufactured home with torn skirting and debris, assessors inspecting the damage"
+  },
+  "hero-mold": {
+    "alt": "Heavy black mold growth covering a deteriorating wall surface"
+  },
+  "hero-repair": {
+    "alt": "Worker in hard hat and respirator finishing a repaired interior wall"
+  },
+  "section-inspection": {
+    "alt": "Pin moisture meter reading pressed into damp, moldy wood"
+  },
+  "section-packout": {
+    "alt": "Two people wrapping a living-room sofa in plastic sheeting"
+  },
+  "section-river": {
+    "alt": "Wide brown river lined with green trees under a clear sky"
+  }
+}

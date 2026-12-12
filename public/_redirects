@@ -1,0 +1,36 @@
+# 301 map (2026-12-12 rebuild): every old URL not in the new 15-page set
+# redirects to its relevant merged page (homepage if none). Old sitemap
+# (local + live identical, 24 URLs) diffed against the 15 new routes:
+# 15 kept at the same URL, 9 removed below. Slash + no-slash forms.
+/hurricane-storm-water-damage-rocky-mount-nc /ceiling-roof-leak-water-damage-rocky-mount-nc 301
+/hurricane-storm-water-damage-rocky-mount-nc/ /ceiling-roof-leak-water-damage-rocky-mount-nc 301
+/ac-hvac-water-damage-rocky-mount-nc /ceiling-roof-leak-water-damage-rocky-mount-nc 301
+/ac-hvac-water-damage-rocky-mount-nc/ /ceiling-roof-leak-water-damage-rocky-mount-nc 301
+/crawl-space-moisture-control-rocky-mount-nc /crawl-space-water-damage-rocky-mount-nc 301
+/crawl-space-moisture-control-rocky-mount-nc/ /crawl-space-water-damage-rocky-mount-nc 301
+/water-heater-leak-cleanup-rocky-mount-nc /burst-pipe-water-damage-rocky-mount-nc 301
+/water-heater-leak-cleanup-rocky-mount-nc/ /burst-pipe-water-damage-rocky-mount-nc 301
+/subfloor-water-damage-rocky-mount-nc /crawl-space-water-damage-rocky-mount-nc 301
+/subfloor-water-damage-rocky-mount-nc/ /crawl-space-water-damage-rocky-mount-nc 301
+/hardwood-floor-water-damage-rocky-mount-nc /structural-drying-rocky-mount-nc 301
+/hardwood-floor-water-damage-rocky-mount-nc/ /structural-drying-rocky-mount-nc 301
+/rental-property-water-damage-rocky-mount-nc /commercial-water-damage-rocky-mount-nc 301
+/rental-property-water-damage-rocky-mount-nc/ /commercial-water-damage-rocky-mount-nc 301
+/contents-pack-out-rocky-mount-nc /water-damage-repair-rocky-mount-nc 301
+/contents-pack-out-rocky-mount-nc/ /water-damage-repair-rocky-mount-nc 301
+/water-damage-insurance-claim-help-rocky-mount-nc /water-damage-repair-rocky-mount-nc 301
+/water-damage-insurance-claim-help-rocky-mount-nc/ /water-damage-repair-rocky-mount-nc 301
+/emergency-water-removal-rocky-mount-nc/ /emergency-water-removal-rocky-mount-nc 308
+/crawl-space-water-damage-rocky-mount-nc/ /crawl-space-water-damage-rocky-mount-nc 308
+/flood-damage-restoration-rocky-mount-nc/ /flood-damage-restoration-rocky-mount-nc 308
+/sewage-backup-cleanup-rocky-mount-nc/ /sewage-backup-cleanup-rocky-mount-nc 308
+/burst-pipe-water-damage-rocky-mount-nc/ /burst-pipe-water-damage-rocky-mount-nc 308
+/ceiling-roof-leak-water-damage-rocky-mount-nc/ /ceiling-roof-leak-water-damage-rocky-mount-nc 308
+/mold-remediation-rocky-mount-nc/ /mold-remediation-rocky-mount-nc 308
+/mobile-home-water-damage-rocky-mount-nc/ /mobile-home-water-damage-rocky-mount-nc 308
+/structural-drying-rocky-mount-nc/ /structural-drying-rocky-mount-nc 308
+/water-damage-repair-rocky-mount-nc/ /water-damage-repair-rocky-mount-nc 308
+/commercial-water-damage-rocky-mount-nc/ /commercial-water-damage-rocky-mount-nc 308
+/what-to-do-after-water-damage-rocky-mount-nc/ /what-to-do-after-water-damage-rocky-mount-nc 308
+/about/ /about 308
+/contact/ /contact 308
